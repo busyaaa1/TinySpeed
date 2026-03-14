@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TinySpeed</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+font-family:'Press Start 2P', monospace;
+
+background:linear-gradient(135deg,#8b6cff,#ff86c8);
+
+min-height:100vh;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+color:white;
+
+padding:20px;
+
+}
+
+.card{
+
+background:#2b1f3a;
+
+border:4px solid #ff86c8;
+
+padding:40px;
+
+max-width:650px;
+
+box-shadow:
+0 0 0 4px #000,
+8px 8px 0 #000;
+
+animation:pixelFloat 5s ease-in-out infinite;
+
+}
+
+@keyframes pixelFloat{
+
+0%{transform:translateY(0)}
+50%{transform:translateY(-6px)}
+100%{transform:translateY(0)}
+
+}
+
+.title{
+
+font-size:18px;
+
+margin-bottom:20px;
+
+color:#ff9ed6;
+
+}
+
+.section{
+
+margin-top:18px;
+
+font-size:11px;
+
+line-height:1.8;
+
+}
+
+.download{
+
+margin-top:25px;
+
+}
+
+button{
+
+font-family:'Press Start 2P', monospace;
+
+width:100%;
+
+padding:14px;
+
+border:none;
+
+background:#ff86c8;
+
+color:#2b1f3a;
+
+cursor:pointer;
+
+font-size:11px;
+
+box-shadow:
+0 4px 0 #000;
+
+transition:0.1s;
+
+}
+
+button:active{
+
+transform:translateY(3px);
+box-shadow:0 1px 0 #000;
+
+}
+
+.size{
+
+margin-top:10px;
+
+font-size:10px;
+
+opacity:0.7;
+
+text-align:center;
+
+}
+
+@media (max-width:600px){
+
+.card{
+padding:25px;
+}
+
+.title{
+font-size:14px;
+}
+
+.section{
+font-size:9px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="title">🚀 TinySpeed</div>
+
+<div class="section">
+Лёгкий системный виджет для отображения скорости интернет-соединения в реальном времени.
+</div>
+
+<div class="section">
+Язык: C++ (WinAPI)
+</div>
+
+<div class="section">
+Как запустить:<br>
+1. Скачать архив.<br>
+2. Распаковать TinySpeed.exe.<br>
+3. Запустить двойным кликом.
+</div>
+
+<div class="section">
+⚠ Важно:<br>
+Виджет очень маленький и появляется в верхнем левом углу экрана. Не потеряйте его.
+</div>
+
+<div class="section">
+Управление:<br>
+Правая кнопка мыши по виджету открывает меню.
+</div>
+
+<div class="download">
+
+<a href="TinySpeed.rar" download>
+<button>DOWNLOAD</button>
+</a>
+
+<div class="size" id="size">Определяем размер...</div>
+
+</div>
+
+</div>
+
+<script>
+
+async function getFileSize(){
+
+try{
+
+let response = await fetch("TinySpeed.rar",{method:"HEAD"});
+let size = response.headers.get("Content-Length");
+
+if(size){
+
+size = (size / 1024).toFixed(1);
+
+document.getElementById("size").innerText="Размер: "+size+" KB";
+
+}
+
+}catch{
+document.getElementById("size").innerText="Размер файла";
+}
+
+}
+
+getFileSize();
+
+</script>
+
+</body>
+</html>
